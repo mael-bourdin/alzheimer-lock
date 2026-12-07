@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alzheimer's disease as a combination lock</title>
+<meta name="description" content="A tipping-point framework, a minimal network model, and falsifiable hypotheses for multi-target prevention. Working paper, request for comments.">
+<meta property="og:title" content="Alzheimer's disease as a combination lock">
+<meta property="og:description" content="Seven therapeutic dials. 2187 possible codes. One threshold. We tried every code.">
+<meta property="og:type" content="article">
+<style>
+:root{
+  --ink:#16131f; --ink2:#433d55; --mut:#6b6578;
+  --vi:#3E2585; --vi2:#F2EFF8; --rd:#C8382A; --gn:#1A8059;
+  --bg:#FBFAFC; --line:#E2DEEA; --card:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:400 17px/1.65 ui-serif,Charter,"Iowan Old Style",Georgia,serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3,.sans{font-family:ui-sans-serif,-apple-system,"Avenir Next","Segoe UI",system-ui,sans-serif}
+
+header{padding:4.5rem 0 2.5rem;border-bottom:1px solid var(--line)}
+.kicker{
+  font:600 11px/1 ui-sans-serif,-apple-system,system-ui,sans-serif;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--vi);
+  display:inline-block;padding:.5rem .7rem;background:var(--vi2);border-radius:4px;
+}
+h1{font-size:clamp(1.9rem,5.5vw,2.9rem);line-height:1.12;letter-spacing:-.02em;margin:1.4rem 0 .6rem;font-weight:650}
+.sub{font-size:1.1rem;color:var(--ink2);margin:0 0 1.8rem;line-height:1.5}
+.byline{font-size:.95rem;color:var(--mut);margin:0}
+.byline em{font-style:normal;color:var(--rd)}
+
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.btn{
+  font:600 15px/1 ui-sans-serif,-apple-system,system-ui,sans-serif;
+  text-decoration:none;padding:.85rem 1.3rem;border-radius:7px;
+  background:var(--vi);color:#fff;border:1px solid var(--vi);
+  transition:transform .12s ease, opacity .12s ease;
+}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--vi);border-color:var(--line)}
+.btn.ghost:hover{background:var(--vi2)}
+
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);font-weight:650;margin:0 0 1.5rem}
+p{margin:0 0 1.1rem}
+a{color:var(--vi)}
+
+.lede{font-size:1.15rem;line-height:1.6}
+.pull{
+  border-left:3px solid var(--vi);padding:.2rem 0 .2rem 1.2rem;margin:1.8rem 0;
+  font-size:1.1rem;color:var(--ink2);
+}
+
+.findings{list-style:none;padding:0;margin:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.findings li{background:var(--card);padding:1.15rem 1.3rem;display:grid;grid-template-columns:1fr auto;gap:.4rem 1.5rem;align-items:baseline}
+.findings .lab{font-size:.97rem;line-height:1.45;color:var(--ink2)}
+.findings .val{
+  font:650 1.25rem/1 ui-sans-serif,-apple-system,system-ui,sans-serif;
+  color:var(--vi);white-space:nowrap;letter-spacing:-.01em;
+}
+.findings .val.bad{color:var(--rd)}
+.findings .val.good{color:var(--gn)}
+@media(max-width:480px){
+  .findings li{grid-template-columns:1fr}
+  .findings .val{font-size:1.4rem}
+}
+
+.note{
+  background:var(--vi2);border-radius:9px;padding:1.2rem 1.35rem;margin:1.8rem 0 0;
+  font-size:.95rem;line-height:1.55;color:var(--ink2);
+}
+.note strong{color:var(--ink)}
+
+ul.plain{padding-left:1.1rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.5rem}
+
+code{font:400 .9em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--vi2);padding:.12em .4em;border-radius:4px}
+pre{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;overflow-x:auto;font-size:.88rem;line-height:1.6}
+pre code{background:none;padding:0}
+
+footer{padding:3rem 0 5rem;color:var(--mut);font-size:.9rem}
+footer a{color:var(--mut)}
+
+@media(prefers-color-scheme:dark){
+  :root{
+    --ink:#F2F0F7; --ink2:#C3BDD2; --mut:#8F889F;
+    --vi:#A48BEA; --vi2:#231C38; --rd:#F0836F; --gn:#4FC191;
+    --bg:#111019; --line:#2A2638; --card:#181525;
+  }
+  pre{background:var(--card)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">Working paper · v0.1 · December 2026</span>
+    <h1>Alzheimer's disease as a combination lock</h1>
+    <p class="sub">Seven therapeutic dials. 2187 possible codes. One threshold.<br>We tried every code.</p>
+    <p class="byline">Mael Bourdin · <em>Independent contributor, not a neuroscientist.</em> Feedback explicitly requested.</p>
+    <div class="cta">
+      <a class="btn" href="alzheimer-combination-lock.pdf">Read the paper (PDF)</a>
+      <a class="btn ghost" href="https://github.com/mael-bourdin/alzheimer-lock">Code &amp; data on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The question</h2>
+    <p class="lede">Two anti-amyloid antibodies slow decline by roughly a quarter to a third over 18 months, yet nothing halts the disease. Benefit is larger when tau burden is low. Some carriers of protective variants tolerate heavy amyloid without ever developing dementia.</p>
+    <p>Are these separate facts, or are they the signature of one thing — a bistable system with a closing therapeutic window?</p>
+    <div class="pull">If the brain is a lock, the question is not which dial to turn. It is whether the lock is still open when you reach it.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What the model says</h2>
+    <ul class="findings">
+      <li><span class="lab">One year of anti-amyloid therapy at age 60 moves MCI onset from 72.9 to 79.3 (APOE ε4/ε4)</span><span class="val good">+6.4 yrs</span></li>
+      <li><span class="lab">Most of that benefit arrives in the first year of treatment, and it holds after the drug stops</span><span class="val good">1 year</span></li>
+      <li><span class="lab">The neocortex becomes permissive to tau long before it is ever seeded</span><span class="val">25–35 yrs early</span></li>
+      <li><span class="lab">Point of no return, before untreated MCI (4.8–7.1 under ±25% parameter perturbation)</span><span class="val bad">5.8 yrs</span></li>
+      <li><span class="lab">Once tau is self-sustaining, amyloid removal alone cannot reverse it — local amplification must also fall by at least</span><span class="val bad">34%</span></li>
+      <li><span class="lab">Interventions acting only on spread between regions</span><span class="val bad">little leverage</span></li>
+    </ul>
+    <div class="note">
+      <strong>These are outputs of a model, not clinical trial results.</strong> The model is calibrated qualitatively — it reproduces Braak staging order, amyloid positivity about 20 years before MCI, MCI to dementia in 4–6 years, and APOE-dependent onset ages. It is not fitted to individual data and must not be used to predict anything for a person.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Why a lock</h2>
+    <p>The structural result underneath every number above is <strong>hysteresis</strong>. The healthy state and the disease state coexist over a range of parameters, so removing the trigger does not undo the transition. Clearing amyloid after the fold has been crossed is turning a dial on a lock that has already closed.</p>
+    <p>Two propositions make this precise: spread between regions alone cannot destabilise the healthy state, and bistability follows from the local amplification term. The disease is not an invasion. It is a phase change.</p>
+    <p>One practical corollary, and the most directly testable claim in the paper: because the transition is a fold bifurcation, it should be preceded by <strong>critical slowing down</strong> — rising variance and lag-1 autocorrelation in longitudinal biomarkers, years before the clinical event. That can be checked against existing cohort data today, with no new trial.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The model</h2>
+    <p>Eight regions on a graph Laplacian, coupling amyloid, tau, microglial activation and neuronal integrity. It deliberately includes elements that mechanistic models usually leave out:</p>
+    <ul class="plain">
+      <li>amyloid-independent entorhinal tauopathy (PART)</li>
+      <li>activity-dependent tau release</li>
+      <li>LATE / TDP-43 co-pathology</li>
+      <li>cognitive reserve, sex, peripheral clearance</li>
+    </ul>
+    <p>Seven intervention dials at three levels each — 3⁷ = 2187 codes — searched exhaustively across start ages.</p>
+    <p>Pure NumPy, no other dependencies:</p>
+    <pre><code>pip install numpy
+cd model && python analyses.py</code></pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What this is not</h2>
+    <p>This is a working paper by someone who is not a neuroscientist, published in order to be criticised. The honest limitations:</p>
+    <ul class="plain">
+      <li>Eight regions is a caricature of a brain.</li>
+      <li>Each dial assumes a drug that does exactly one thing, perfectly, with no toxicity.</li>
+      <li>The references have not yet been verified one by one. Some are likely wrong.</li>
+      <li>The literature dossiers in the repository are AI-assisted surveys with explicit unverified sections. They are leads, not citations.</li>
+    </ul>
+    <p>Section 9 of the paper lists the points where expert input would change the model most. If you work on tau kinetics, network models of neurodegeneration, or trial design: tell me which assumption is wrong, and why.</p>
+    <div class="cta">
+      <a class="btn" href="alzheimer-combination-lock.pdf">Read the paper</a>
+      <a class="btn ghost" href="https://github.com/mael-bourdin/alzheimer-lock/issues">Open an issue</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Paper and text CC BY 4.0 · code MIT · <a href="interactive-fr.html">version interactive en français</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

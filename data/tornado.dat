@@ -1,0 +1,12 @@
+y shift label
+0 -1.88 {Female sex (assumed APOE4 x sex interaction)}
+1 -1.40 {Low cognitive reserve (threshold -20%)}
+2 1.66 {High cognitive reserve (threshold +30%)}
+3 -0.56 {LATE/TDP-43 co-pathology}
+4 3.98 {Peripheral sink: +30% clearance from age 30}
+5 0.08 {Anti-hyperexcitability from 60}
+6 0.38 {Anti-tau antibody (spread only) from 65}
+7 11.02 {Tau ASO (production) from 65}
+8 11.46 {Anti-amyloid from 65}
+9 0.68 {Anti-amyloid from 75}
+10 1.40 {Anti-amyloid + ASO from 75}

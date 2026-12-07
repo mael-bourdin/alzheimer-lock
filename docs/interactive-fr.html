@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le coffre Alzheimer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE clinique et grave, une enquête scientifique sérieuse sur une maladie sans remède
+   IDEA une porte de coffre-fort de banque : chaque molette est un levier biologique, la combinaison est le traitement
+   PICTURE la porte du coffre avec 5 molettes vivantes + la courbe de vie du cerveau qu'elles pilotent
+   COLOUR blanc / nuit violette, violet Alzheimer #4a2a8f dominant, rouge pathologie #d93a2b, vert ouverture #1a8f61
+   TYPE Archivo 800 pour les titres, Inter pour le texte
+   LAYOUT bande violette : titre + coffre à gauche, courbe à droite ; téléphone : titre, coffre, courbe, réglages */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#100c18);--ink:light-dark(#17121f,#ece8f3);--mute:light-dark(#5d566a,#a9a1b8);--line:light-dark(#e3dfe9,#2c2440);--vi:#4a2a8f;--vi2:light-dark(#f1ecfa,#1b1430);--red:#d93a2b;--grn:#1a8f61;--or:#e08a1e;--steel:light-dark(#d4d0dc,#3a3350)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--vi);color:#fff}
+.hero .lede{font-size:18px;color:#e6defa;max-width:62ch}
+.warn{font-size:14px;color:#d8cdf3;border-top:1px solid #6c4fb0;padding-top:10px;margin-top:6px;max-width:80ch}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;background:var(--vi2)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--vi);color:#fff}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-top:24px;align-items:stretch}
+.panel{background:#fff;color:#17121f;border-radius:14px;padding:16px}
+:root[data-theme=dark] .panel{background:#1b1430;color:#ece8f3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .panel{background:#1b1430;color:#ece8f3}}
+.vault{position:relative;aspect-ratio:1/1;width:100%;max-width:460px;margin:0 auto}
+.vault svg{width:100%;height:100%;display:block}
+.dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;margin-top:12px}
+.dl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;gap:8px}
+.dl label b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+input[type=range]{width:100%;height:44px;accent-color:var(--vi);margin:0}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+button{background:var(--vi);color:#fff;border:0;font-weight:600;cursor:pointer;padding:0 18px}
+button.alt{background:var(--vi2);color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.15;margin:4px 0 2px}
+.status.c{color:var(--red)}.status.h{color:var(--or)}.status.o{color:var(--grn)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;paint-order:stroke;stroke:var(--pbg,#fff);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kpis div{background:var(--bg);padding:16px}
+.kpis b{display:block;font:800 clamp(28px,3.4vw,38px)/1 Archivo,sans-serif;color:var(--vi);white-space:nowrap}
+:root[data-theme=dark] .kpis b{color:#b9a3f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kpis b{color:#b9a3f0}}
+.kpis span{font-size:14px;color:var(--mute);display:block;margin-top:6px;line-height:1.4}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.alt-bg{background:var(--vi2)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-radius:12px;overflow:hidden}
+.stages div{padding:14px;font-size:14px;line-height:1.45}
+.stages h3{font-size:16px;margin-bottom:6px}
+.eq{font:500 17px/1.5 "Cambria Math","STIX Two Math",Georgia,serif;background:var(--vi2);border-left:3px solid var(--vi);padding:12px 16px;border-radius:0 8px 8px 0;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--vi2)}
+.tag.g{background:color-mix(in srgb,var(--grn) 18%,transparent)}
+.tag.r{background:color-mix(in srgb,var(--red) 16%,transparent)}
+.tag.o{background:color-mix(in srgb,var(--or) 20%,transparent)}
+.card p{font-size:15px;margin-bottom:.6em}
+.card p:last-child{margin:0}
+.star{background:var(--vi);color:#fff}
+.star .eq{background:#3a2073;color:#fff;border-color:#c9b6ff}
+.star .card{background:#3a2073;border-color:#5b3ea0;color:#fff}
+.star .tag{background:#5b3ea0;color:#fff}
+.locks{counter-reset:k;display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.locks li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.locks li::before{counter-increment:k;content:counter(k);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px Archivo,sans-serif;background:#fff;color:var(--vi)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--vi)}
+.srcs{font-size:14px;color:var(--mute);columns:2 320px;column-gap:28px}
+.srcs li{margin-bottom:6px;break-inside:avoid}
+tr.pick{cursor:pointer}
+tr.pick:hover td{background:var(--vi2)}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);text-align:left;color:var(--mute);font-weight:600;flex:none;max-width:40%}}
+@media(prefers-reduced-motion:reduce){.knob{transition:none!important}}
+.knob{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<h1>Le coffre Alzheimer : une combinaison, pas une clé</h1>
+<p class="lede">Synthèse de ce que la recherche sait en décembre 2026 : comment on reconnaît la maladie, ce qui se passe dans le cerveau, comment on la met en équations. Puis on la traite comme un coffre à forcer. Conclusion : aucun traitement seul n'ouvre le coffre, mais plusieurs molettes tournées <em>assez tôt</em> et <em>ensemble</em> l'ouvrent dans le modèle, et les essais cliniques vont dans ce sens.</p>
+<div class="stage">
+<div class="panel">
+<div class="vault"><svg id="vault" viewBox="0 0 400 400" role="img" aria-label="Porte de coffre-fort avec cinq molettes"></svg></div>
+<div class="row" style="justify-content:space-between">
+<label for="g" style="font-size:14px;font-weight:600">Serrure (génotype APOE)</label>
+<select id="g"><option value="0">ε3/ε3 (le plus fréquent)</option><option value="1">ε3/ε4 (risque × 3 à 4)</option><option value="2" selected>ε4/ε4 (risque × 8 à 12)</option></select>
+</div>
+<div class="dl" style="margin-top:8px"><label for="t0">Âge où l'on commence <b id="t0v"></b></label><input type="range" id="t0" min="45" max="85" step="1" value="72"></div>
+</div>
+<div class="panel">
+<div class="status c" id="st">…</div>
+<div class="small" id="st2"></div>
+<div class="fig" style="--pbg:transparent"><svg id="chart" aria-label="Évolution des marqueurs selon l'âge"></svg></div>
+<div class="legend"><span><i style="background:#4a2a8f"></i>Amyloïde</span><span><i style="background:#d93a2b"></i>Tau</span><span><i style="background:#e08a1e"></i>Inflammation</span><span><i style="background:currentColor;height:5px"></i>Neurones intacts (cognition)</span><span><i style="background:#9a93a8;height:2px"></i>Sans traitement</span></div>
+<div class="dials" id="dials"></div>
+<div class="row" style="margin-top:12px"><button id="force">Forcer le code</button><button class="alt" id="reset">Remettre à zéro</button></div>
+</div>
+</div>
+<p class="warn">Le coffre est un modèle jouet à 4 équations, calé sur des ordres de grandeur publiés (âge d'apparition selon APOE, décennies de phase silencieuse, effet modeste des anti-amyloïdes tardifs). Il illustre une logique ; il ne prédit rien pour une personne réelle et ne remplace aucun avis médical.</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#chiffres">Chiffres</a><a href="#reconnaitre">Reconnaître</a><a href="#symptomes">Symptômes</a><a href="#cerveau">Dans le cerveau</a><a href="#equations">Équations</a><a href="#molettes">Molettes déjà essayées</a><a href="#force">Forçage</a><a href="#hypotheses">Hypothèses</a><a href="#code">Le code complet</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="chiffres"><div class="in">
+<h2>Une maladie qui commence 15 à 25 ans avant le premier oubli</h2>
+<div class="kpis">
+<div><b>57 M</b><span>personnes atteintes de démence dans le monde (OMS, 2021), environ 10 M de nouveaux cas par an</span></div>
+<div><b>60–70 %</b><span>de ces démences sont dues à Alzheimer, seule ou mêlée à une atteinte vasculaire</span></div>
+<div><b>≈ 1 M</b><span>personnes concernées en France par Alzheimer et maladies apparentées (estimation, beaucoup non diagnostiquées)</span></div>
+<div><b>45 %</b><span>des démences liées à 14 facteurs de risque modifiables (Commission du Lancet, 2024)</span></div>
+<div><b>≈ 99 %</b><span>des essais de médicaments contre Alzheimer ont échoué entre 2002 et 2012 (Cummings, 2014)</span></div>
+<div><b>27–35 %</b><span>de ralentissement du déclin sur 18 mois : le meilleur résultat obtenu à ce jour (lecanemab, donanemab)</span></div>
+</div>
+</div></section>
+
+<section class="band alt-bg" id="reconnaitre"><div class="in">
+<h2>Comment on la reconnaît : du test de mémoire à la prise de sang</h2>
+<p>Le diagnostic a basculé. On définissait Alzheimer par ses symptômes, confirmés à l'autopsie. Depuis les critères révisés de l'Alzheimer's Association (2024), on peut la définir <strong>biologiquement</strong>, par la présence anormale d'amyloïde et de tau, même sans symptôme. Le groupe de travail international (IWG, 2024) conteste ce point : pour lui, une personne sans symptôme mais positive aux biomarqueurs est « à risque », pas malade. Le débat n'est pas tranché.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Outil</th><th>Ce qu'il mesure</th><th>Ce qu'il montre dans Alzheimer</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><strong>Tests cognitifs</strong> (MMSE, MoCA, RL/RI-16 de Grober et Buschke)</td><td>Mémoire, langage, orientation, fonctions exécutives</td><td>Mémoire épisodique touchée en premier, et l'indice ne l'aide pas à revenir : l'information n'a pas été stockée (atteinte de l'hippocampe)</td><td>Premier filtre, en consultation mémoire</td></tr>
+<tr><td><strong>IRM cérébrale</strong></td><td>Volume des structures</td><td>Atrophie de l'hippocampe et du cortex entorhinal (échelle de Scheltens), puis du cortex temporo-pariétal ; écarte tumeur, AVC, hydrocéphalie</td><td>Systématique</td></tr>
+<tr><td><strong>Ponction lombaire</strong> (LCR)</td><td>Aβ42/Aβ40, p-tau181, tau totale</td><td>Aβ42/40 bas (l'amyloïde reste piégée dans le cerveau), p-tau élevée</td><td>Confirme la biologie ; exigée avant les anti-amyloïdes</td></tr>
+<tr><td><strong>TEP amyloïde</strong></td><td>Plaques Aβ fixées par un traceur</td><td>Positive 15 à 20 ans avant les symptômes</td><td>Centres spécialisés, coûteux</td></tr>
+<tr><td><strong>TEP tau</strong></td><td>Enchevêtrements de tau</td><td>Suit les stades de Braak ; c'est le marqueur qui colle le mieux aux symptômes</td><td>Recherche, sélection pour les essais</td></tr>
+<tr><td><strong>TEP-FDG</strong></td><td>Consommation de glucose</td><td>Hypométabolisme pariétal et cingulaire postérieur</td><td>Cas douteux</td></tr>
+<tr><td><strong>Prise de sang</strong> (p-tau217 plasmatique)</td><td>Tau phosphorylée en position 217</td><td>Précision d'environ 90 % face au TEP ou au LCR. Premier test sanguin autorisé par la FDA en mai 2025 (ratio p-tau217 / Aβ42)</td><td>En cours d'arrivée en clinique : c'est ce qui rend le dépistage précoce possible à grande échelle</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">Le cadre de lecture des biomarqueurs s'appelle <strong>ATN</strong> : <strong>A</strong> pour amyloïde, <strong>T</strong> pour tau, <strong>N</strong> pour neurodégénérescence (IRM, neurofilaments NfL). Les critères 2024 ajoutent I (inflammation, GFAP), V (vasculaire) et S (synucléine), parce que la plupart des cerveaux âgés cumulent plusieurs pathologies.</p>
+</div></section>
+
+<section class="band" id="symptomes"><div class="in">
+<h2>Les symptômes exacts, dans l'ordre où le cerveau est touché</h2>
+<div class="stages" id="stages"></div>
+<div class="two" style="margin-top:28px">
+<div>
+<h3>Par fonction</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Fonction</th><th>Signe typique</th></tr></thead>
+<tbody id="sym"></tbody></table></div>
+</div>
+<div>
+<h3>Ce qui doit alerter, et ce qui n'est pas Alzheimer</h3>
+<p>Oublier où on a garé sa voiture est banal. Oublier qu'on est venu en voiture ne l'est pas. Le signe clé est l'<strong>oubli à mesure</strong> des faits récents (questions répétées, conversations oubliées) avec des souvenirs anciens préservés, qui s'aggrave sur des mois et retentit sur la vie quotidienne.</p>
+<p><strong>Formes atypiques</strong> (environ 5 à 10 %, plus souvent avant 65 ans) : aphasie logopénique (manque du mot, phrases qui s'arrêtent), atrophie corticale postérieure (troubles visuels : lire, estimer les distances, alors que les yeux sont sains), forme frontale (changement de comportement), syndrome corticobasal.</p>
+<p><strong>Diagnostics à écarter</strong> : dépression, carence en B12, hypothyroïdie, effets de médicaments (somnifères, anticholinergiques), apnée du sommeil, démence à corps de Lewy, démence fronto-temporale, démence vasculaire, LATE (TDP-43, souvent après 80 ans).</p>
+<p><strong>Évolution</strong> : souvent 8 à 10 ans entre le diagnostic et le décès, avec une forte variabilité (de 3 à plus de 20 ans).</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt-bg" id="cerveau"><div class="in">
+<h2>Dans le cerveau : deux protéines qui s'agrègent, une défense qui s'emballe</h2>
+<div class="two">
+<div>
+<h3>La cascade, telle qu'on la lit aujourd'hui</h3>
+<ol class="locks" style="--x:0" id="cascade"></ol>
+</div>
+<div>
+<h3>Génétique : les serrures de naissance</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Variant</th><th>Effet</th><th class="n">Fréquence</th></tr></thead>
+<tbody>
+<tr><td>APP, PSEN1, PSEN2</td><td>Forme familiale dominante, début entre 30 et 60 ans</td><td class="n">&lt; 1 %</td></tr>
+<tr><td>APOE ε4/ε4</td><td>Considéré depuis 2024 comme une forme génétique quasi certaine de la biologie Alzheimer (Fortea, Nature Medicine)</td><td class="n">≈ 2 %</td></tr>
+<tr><td>APOE ε3/ε4</td><td>Risque × 3 à 4, début plus précoce</td><td class="n">≈ 25 %</td></tr>
+<tr><td>TREM2 (R47H)</td><td>Microglie moins efficace, risque × 2 à 3</td><td class="n">rare</td></tr>
+<tr><td>APOE ε2</td><td>Protecteur</td><td class="n">≈ 8 %</td></tr>
+<tr><td>APOE Christchurch, RELN-COLBOS</td><td>Protègent des porteurs de PSEN1 qui auraient dû être malades à 45 ans : plaques massives, mais tau limitée et cognition préservée pendant des décennies</td><td class="n">quelques cas</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Ces deux familles colombiennes sont l'indice le plus précieux du dossier : <strong>on peut avoir beaucoup d'amyloïde sans maladie si la tau ne se propage pas.</strong> Le vrai verrou serait le passage de l'amyloïde à la tau.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="equations"><div class="in">
+<h2>Mathématiquement : une maladie à seuil qui se propage comme une épidémie</h2>
+<div class="two">
+<div>
+<h3>1. Agrégation : une réaction en chaîne</h3>
+<p>L'Aβ42 forme des fibres en trois temps : nucléation primaire (lente), élongation, puis <strong>nucléation secondaire</strong> où les fibres existantes catalysent de nouveaux germes (Cohen et al., PNAS 2013). La masse agrégée suit une sigmoïde :</p>
+<div class="eq">dM/dt = 2 k₊ m P,   dP/dt = kₙ mⁿᶜ + k₂ m^n₂ M</div>
+<p>Conséquence : le processus s'auto-accélère. Bloquer la nucléation secondaire freine davantage que retirer des plaques.</p>
+<h3>2. Bilan production / élimination</h3>
+<div class="eq">dA/dt = P − C(t)·A   ⟹   A* = P / C</div>
+<p>Dans la forme courante tardive, l'Aβ n'est pas surproduite : elle est <strong>moins bien éliminée</strong> (environ 30 % de clairance en moins, Mawuenyega et al., Science 2010). C(t) baisse avec l'âge, le sommeil, l'état vasculaire et APOE4.</p>
+<h3>3. Courbes de biomarqueurs</h3>
+<div class="eq">Bᵢ(t) = Bᵢ,max / (1 + e^(−kᵢ(t − tᵢ)))</div>
+<p>Modèle de Jack et al. (2010, 2013) : sigmoïdes décalées dans le temps, A puis T puis N puis cognition. Des modèles appris sur les données (event-based, SuStaIn) retrouvent cet ordre et identifient au moins quatre sous-types de propagation de la tau.</p>
+</div>
+<div>
+<h3>4. Propagation sur le connectome</h3>
+<p>La tau mal repliée se transmet de neurone à neurone le long des connexions, comme un prion (Raj et al., Neuron 2012). Sur un réseau de n régions avec laplacien L :</p>
+<div class="eq">dcᵢ/dt = −ρ Σⱼ Lᵢⱼ cⱼ + α cᵢ (1 − cᵢ) − κ cᵢ</div>
+<p>Équation de Fisher-KPP sur graphe : diffusion le long des faisceaux (ρ), réplication locale (α), élimination (κ). Elle reproduit les stades de Braak à partir d'une graine dans le cortex entorhinal.</p>
+<h3>5. Le seuil : un « R₀ » neuronal</h3>
+<p>Linéarisons autour de l'état sain c = 0. La tau disparaît si toutes les valeurs propres de (α − κ)I − ρL sont négatives. Comme la plus petite valeur propre de L est 0, cela donne :</p>
+<div class="eq">R_τ = α_eff / κ_eff < 1   ⟺   la tau s'éteint d'elle-même</div>
+<p>α_eff dépend de l'amyloïde (qui « allume » la tau) et de l'inflammation ; κ_eff dépend de la clairance et des traitements. <strong>Le coffre s'ouvre si R_τ repasse et reste sous 1.</strong> Le point difficile : une fois la tau installée, elle s'entretient seule (bistabilité). Retirer l'amyloïde ne suffit plus. C'est exactement ce que montrent les essais : bénéfice plus fort chez les patients à tau faible.</p>
+<h3>6. Le modèle du coffre</h3>
+<div class="eq">A′ = P(1+0,3I) − C(t)A − u_A A<br>T′ = r(σ(A) + 0,8 T/(T+0,1))(1+I)(T+ε)(1−T) − κ(1+1,6u_T)T<br>I′ = 0,3(1−0,7u_I)(0,4Aσ(A) + T) − 0,5 I<br>N′ = −k T (1+0,6I) N</div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt-bg" id="molettes"><div class="in">
+<h2>Les molettes déjà tournées seules : aucune n'ouvre le coffre</h2>
+<p>Trente ans d'essais reviennent à tester une molette à la fois, souvent trop tard. Le tableau dit ce que chacune a donné.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Molette</th><th>Ce qu'on a essayé</th><th>Résultat</th></tr></thead>
+<tbody id="tried"></tbody></table></div>
+</div></section>
+
+<section class="band" id="force"><div class="in">
+<h2>Forçage par force brute : le code dépend de l'heure</h2>
+<p>Le bouton « Forcer le code » teste les 243 combinaisons des cinq molettes (0, ½, plein) pour chaque âge de départ de 45 à 85 ans, sur la serrure choisie. Pour chaque âge, il garde la combinaison la moins lourde qui ouvre le coffre (aucun déclin avant 100 ans). Cliquez une ligne pour l'appliquer au coffre.</p>
+<div class="two">
+<div class="scroll"><table class="stack" id="bf"><thead><tr><th>Départ</th><th class="n">Codes qui ouvrent</th><th>Code minimal</th><th>Coffre</th></tr></thead><tbody><tr><td colspan="4" class="small">Lancez « Forcer le code » en haut de la page.</td></tr></tbody></table></div>
+<div>
+<h3>Ce que le forçage montre</h3>
+<p><strong>Tôt, une seule molette suffit.</strong> Tant que la tau ne s'entretient pas seule, faire baisser l'amyloïde suffit à garder R_τ sous 1.</p>
+<p><strong>Plus tard, il faut deux molettes.</strong> Une fois la tau lancée, il faut aussi agir sur la tau elle-même.</p>
+<p><strong>Après les premiers symptômes, le coffre reste fermé</strong> dans le modèle : les neurones perdus ne reviennent pas. Ralentir reste possible ; guérir demande une molette qui n'existe pas encore, la réparation.</p>
+<p class="small">Résultat d'un modèle simplifié. Les essais réels de prévention (AHEAD 3-45, TRAILBLAZER-ALZ 3) testent précisément l'idée « tôt, une molette ».</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt-bg" id="hypotheses"><div class="in">
+<h2>Sept hypothèses pour forcer le coffre</h2>
+<p>Chacune porte son niveau de preuve et l'expérience qui la réfuterait. Une hypothèse qui ne peut pas échouer ne vaut rien.</p>
+<div class="cards" id="hyp"></div>
+</div></section>
+
+<section class="band star" id="code"><div class="in">
+<h2>Hypothèse H★ : le code complet</h2>
+<p style="color:#e6defa;font-size:18px">Alzheimer n'est pas une serrure mais une <strong>boucle</strong> : amyloïde → tau → inflammation → moins de clairance → plus d'amyloïde et de tau. On ne casse pas une boucle en tirant sur un seul maillon après son emballement. L'hypothèse : on « résout l'équation » en ramenant R_τ sous 1 avant le point de non-retour, puis en l'y maintenant.</p>
+<div class="eq">Guérison préventive ⟺ ∀ t ≥ t₀ : R_τ(t) = α_eff(A, I) / κ_eff(C, u_T) < 1, avec t₀ < t_seuil (T s'entretient seule)</div>
+<div class="two">
+<ol class="locks">
+<li><div><h3>Détecter à 50–60 ans</h3><p>Dépistage sanguin p-tau217 (et Aβ42/40) chez les personnes à risque, puis plus largement. Cible : le stade A+ T−, avant que la tau ne s'emballe.</p></div></li>
+<li><div><h3>Vider l'amyloïde, vite et sans œdème</h3><p>Anticorps de nouvelle génération, transportés à travers la barrière par le récepteur à la transferrine (type trontinemab, en phase 3), avec moins d'ARIA, en sous-cutané. Puis entretien léger.</p></div></li>
+<li><div><h3>Couper la tau si elle est déjà lancée</h3><p>Baisser la production de tau à la source (oligonucléotides antisens contre MAPT, comme BIIB080) plutôt que poursuivre la tau dans l'espace entre les cellules, où les anticorps ont échoué.</p></div></li>
+<li><div><h3>Remettre la microglie au travail</h3><p>Agonistes TREM2, ou imiter les variants protecteurs (APOE Christchurch, reelin) qui bloquent la propagation de la tau malgré l'amyloïde.</p></div></li>
+<li><div><h3>Maintenir la clairance toute la vie</h3><p>Sommeil profond (système glymphatique), tension et cholestérol LDL contrôlés, audition et vision corrigées, activité physique, vaccination contre le zona : les 14 facteurs du Lancet. Molette lente mais à effet durable.</p></div></li>
+<li><div><h3>Réparer (le verrou que personne n'a encore forcé)</h3><p>Pour ceux qui ont déjà perdu des neurones : synaptogenèse, neurogenèse, thérapie cellulaire. Sans cette sixième molette, on peut <em>prévenir</em> et <em>stopper</em>, pas encore <em>rendre</em> ce qui a été perdu.</p></div></li>
+</ol>
+<div>
+<div class="card"><h3>Comment la mettre à l'épreuve</h3><p>Un essai « plateforme » chez des personnes A+ T− ou T faible : bras anti-amyloïde seul contre anti-amyloïde + anti-tau (ASO), pendant 4 à 5 ans. Critère principal : la <strong>vitesse de propagation de la tau au TEP</strong> (une estimation directe de R_τ), puis la cognition.</p><p><strong>H★ est réfutée si</strong> la tau continue de se propager au même rythme alors que l'amyloïde est vidée et la production de tau réduite chez des patients traités au stade préclinique. Il faudrait alors chercher un autre moteur (TDP-43, vasculaire, infectieux).</p><p><strong>Ce qui la soutient déjà</strong> : bénéfice des anti-amyloïdes plus fort chez les patients à tau faible ; protection des porteurs Christchurch et COLBOS ; effet supérieur à 2 molettes dans le modèle ; baisse de la tau du LCR observée dans la phase 1b de BIIB080.</p></div>
+<p style="color:#e6defa;margin-top:14px;font-size:15px">Probabilité honnête : H★ est l'hypothèse la mieux soutenue pour <strong>empêcher</strong> Alzheimer de survenir. Elle ne promet rien pour les patients déjà au stade de démence, au-delà d'un ralentissement.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="sources"><div class="in">
+<h2>Sources principales</h2>
+<ul class="srcs">
+<li>OMS, fiche « Dementia », 2023–2025.</li>
+<li>Livingston G. et al., Commission du Lancet sur la démence, The Lancet, 2024 (14 facteurs, 45 %).</li>
+<li>Jack C.R. et al., critères révisés de l'Alzheimer's Association, Alzheimer's &amp; Dementia, 2024.</li>
+<li>Dubois B. et al., recommandations de l'IWG, JAMA Neurology, 2024.</li>
+<li>van Dyck C.H. et al., lecanemab, CLARITY AD, NEJM, 2023.</li>
+<li>Sims J.R. et al., donanemab, TRAILBLAZER-ALZ 2, JAMA, 2023.</li>
+<li>Fortea J. et al., homozygotie APOE4, Nature Medicine, 2024.</li>
+<li>Arboleda-Velasquez J.F. et al., APOE Christchurch, Nature Medicine, 2019 ; Lopera F. et al., RELN-COLBOS, Nature Medicine, 2023.</li>
+<li>Braak H. &amp; Braak E., stades neuropathologiques, Acta Neuropathologica, 1991.</li>
+<li>Cohen S.I.A. et al., nucléation secondaire de l'Aβ42, PNAS, 2013.</li>
+<li>Mawuenyega K.G. et al., clairance de l'Aβ réduite, Science, 2010.</li>
+<li>Raj A. et al., modèle de diffusion sur réseau, Neuron, 2012.</li>
+<li>Jack C.R. et al., modèle dynamique des biomarqueurs, Lancet Neurology, 2010 et 2013.</li>
+<li>Vogel J.W. et al., quatre sous-types de propagation de la tau (SuStaIn), Nature Medicine, 2021.</li>
+<li>Cummings J. et al., taux d'échec des essais 2002–2012, Alzheimer's Research &amp; Therapy, 2014.</li>
+<li>Eyting M. et al., vaccin contre le zona et démence au pays de Galles, Nature, 2025.</li>
+<li>Aron L. et al., carence en lithium et Alzheimer, Nature, 2025.</li>
+<li>Mummery C.J. et al., ASO anti-tau BIIB080, Nature Medicine, 2023.</li>
+<li>Novo Nordisk, résultats des essais EVOKE / EVOKE+ (sémaglutide), novembre 2025.</li>
+</ul>
+<p class="small">Document de synthèse et de réflexion, pas un avis médical. Pour toute inquiétude sur la mémoire, consulter un médecin généraliste, qui orientera vers une consultation mémoire.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const D=[
+ {k:'uA',l:'Amyloïde',c:'#4a2a8f',d:'Anticorps anti-amyloïde (lecanemab, donanemab)'},
+ {k:'uT',l:'Tau',c:'#d93a2b',d:'Baisser ou bloquer la tau (ASO, anticorps)'},
+ {k:'uI',l:'Microglie',c:'#e08a1e',d:'Calmer l\'inflammation, relancer le nettoyage'},
+ {k:'uV',l:'Clairance',c:'#1a8f61',d:'Sommeil, vaisseaux, système glymphatique'},
+ {k:'uR',l:'Risques',c:'#6d6680',d:'Les 14 facteurs du Lancet'}
+];
+const st={g:2,t0:72,uA:0,uT:0,uI:0,uV:0,uR:0};
+
+function sim(p,keep){
+ const dt=0.05,apo=[1,0.82,0.66][p.g];let A=0.45,T=0,I=0,N=1,mci=null,dem=null;const tr=[];let i=0;
+ for(let t=30;t<=100.001;t+=dt,i++){
+  const on=t>=p.t0?1:0;
+  const cl=0.2*Math.max(0.3,1-0.018*(t-30))*apo*(1+0.5*p.uV*on);
+  const prod=0.1*(1+0.3*I)*(1-0.25*p.uR*on);
+  const dA=prod-cl*A-1.2*p.uA*on*A;
+  const s=A**4/(A**4+1);
+  const rT=0.2*(s+0.8*T/(T+0.1))*(1+I)*(1+0.15*p.g);
+  const cT=0.075*(1+1.6*p.uT*on);
+  const dT=rT*(T+0.002*s)*(1-T)-cT*T;
+  const dI=0.3*(1-0.7*p.uI*on)*(0.4*A*s+T)-0.5*I;
+  const dN=-0.05*T*(1+0.6*I)*N*(1-0.2*p.uR*on);
+  A+=dA*dt;T=Math.max(0,T+dT*dt);I+=dI*dt;N+=dN*dt;
+  if(mci===null&&N<0.85)mci=t;if(dem===null&&N<0.7)dem=t;
+  if(keep&&i%10===0)tr.push([t,A,T,I,N]);
+ }
+ return {mci,dem,tr};
+}
+
+/* vault */
+const V=$('vault');
+const pos=[[200,110],[118,190],[282,190],[150,288],[250,288]];
+function bolts(){let s='';for(let k=0;k<12;k++){const a=k*Math.PI/6,x=200+178*Math.cos(a),y=200+178*Math.sin(a);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#8f88a0"/><circle cx="${(x-1.5).toFixed(1)}" cy="${(y-1.5).toFixed(1)}" r="3" fill="#d8d4e0"/>`}return s}
+function ticks(){let s='';for(let k=0;k<20;k++){const a=k*Math.PI/10,l=k%5?5:10;s+=`<line x1="0" y1="${-36}" x2="0" y2="${-36+l}" stroke="#2a2238" stroke-width="${k%5?1:2}" transform="rotate(${k*18})"/>`}return s}
+V.innerHTML=`<defs><radialGradient id="dg" cx=".4" cy=".35"><stop offset="0" stop-color="#e9e6ef"/><stop offset="1" stop-color="#a7a0b6"/></radialGradient><radialGradient id="kg" cx=".35" cy=".3"><stop offset="0" stop-color="#fbfaff"/><stop offset="1" stop-color="#bdb6cc"/></radialGradient><g id="tk">${ticks()}</g></defs>
+<circle cx="204" cy="206" r="196" fill="#000" opacity=".22"/>
+<circle cx="200" cy="200" r="196" fill="#6b647c"/><circle cx="200" cy="200" r="188" fill="url(#dg)"/>${bolts()}
+<circle cx="200" cy="200" r="150" fill="none" stroke="#8f88a0" stroke-width="2"/>
+<g id="hub"><circle cx="200" cy="200" r="26" fill="#5c5570"/>${[0,60,120].map(a=>`<rect x="196" y="140" width="8" height="120" rx="4" fill="#5c5570" transform="rotate(${a} 200 200)"/>`).join('')}<circle cx="200" cy="200" r="14" fill="#d8d4e0"/></g>
+${pos.map((p,i)=>`<g transform="translate(${p[0]} ${p[1]})"><circle r="44" fill="#2a2238"/><circle r="40" fill="url(#kg)"/><use href="#tk"/><g class="knob" id="kn${i}"><circle r="22" fill="${D[i].c}"/><rect x="-3" y="-30" width="6" height="16" rx="3" fill="${D[i].c}"/><circle r="8" fill="#fff" opacity=".35"/></g><text y="62" text-anchor="middle" style="font:600 13px Inter;stroke:none;fill:#2a2238">${D[i].l}</text></g>`).join('')}
+<circle id="lamp" cx="200" cy="38" r="9" fill="#d93a2b" stroke="#2a2238" stroke-width="2"/>`;
+
+/* dials */
+$('dials').innerHTML=D.map(d=>`<div class="dl"><label for="${d.k}">${d.l}<b id="${d.k}v">0 %</b></label><input type="range" id="${d.k}" min="0" max="1" step="0.05" value="0"><small>${d.d}</small></div>`).join('');
+
+let base=null;
+function upd(){
+ for(const d of D){$(d.k).value=st[d.k];$(d.k+'v').textContent=Math.round(st[d.k]*100)+' %'}
+ $('t0').value=st.t0;$('t0v').textContent=st.t0+' ans';$('g').value=st.g;
+ D.forEach((d,i)=>$('kn'+i).setAttribute('transform',`rotate(${st[d.k]*300})`));
+ base=sim({g:st.g,t0:999,uA:0,uT:0,uI:0,uV:0,uR:0},true);
+ const r=sim(st,true);
+ const f=x=>Math.round(x)+' ans';
+ let cls,txt,t2;
+ if(r.mci===null){cls='o';txt='Coffre ouvert : aucun déclin avant 100 ans';}
+ else if(r.dem===null){cls='h';txt='Coffre entrouvert : déclin léger à '+f(r.mci)+', pas de démence';}
+ else{cls='c';txt='Coffre fermé : premiers troubles à '+f(r.mci)+', démence à '+f(r.dem);}
+ t2=base.mci===null?'Sans traitement, cette serrure ne déclenche pas de déclin avant 100 ans dans le modèle.':'Sans traitement : premiers troubles à '+f(base.mci)+(base.dem?', démence à '+f(base.dem):'')+'.';
+ if(r.mci!==null&&base.mci!==null&&r.mci-base.mci>=0.5)t2+=' Gain : '+Math.round(r.mci-base.mci)+' ans sans symptôme.';
+ const el=$('st');el.className='status '+cls;el.textContent=txt;$('st2').textContent=t2;
+ $('lamp').setAttribute('fill',cls==='o'?'#1a8f61':cls==='h'?'#e08a1e':'#d93a2b');
+ $('hub').setAttribute('transform',`rotate(${cls==='o'?90:0} 200 200)`);
+ cur=r;draw();
+}
+let cur=null;
+const C=$('chart');
+function draw(){
+ if(!cur)return;
+ const W=C.clientWidth,H=C.clientHeight,m={l:34,r:14,t:14,b:28};
+ const x=t=>m.l+(t-30)/70*(W-m.l-m.r),y=v=>m.t+(1-Math.min(v,1.6)/1.6)*(H-m.t-m.b);
+ const ink=getComputedStyle(C).color;
+ const line=(tr,j,col,w,dash)=>`<path d="${tr.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[j]).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="4 4"':''} stroke-linejoin="round"/>`;
+ let s='';
+ const step=W<520?20:10;
+ for(let t=30;t<=100;t+=step)s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${H-m.b}" stroke="currentColor" opacity=".08"/><text x="${x(t)}" y="${H-8}" text-anchor="middle" fill="currentColor" style="stroke:none;opacity:.7">${t}</text>`;
+ s+=`<rect x="${m.l}" y="${y(0.85)}" width="${W-m.l-m.r}" height="${y(0.7)-y(0.85)}" fill="#e08a1e" opacity=".1"/><rect x="${m.l}" y="${y(0.7)}" width="${W-m.l-m.r}" height="${H-m.b-y(0.7)}" fill="#d93a2b" opacity=".08"/>`;
+ s+=`<text x="${W-m.r-4}" y="${y(0.85)+15}" text-anchor="end" fill="#b8650c" style="stroke:none">troubles légers</text><text x="${W-m.r-4}" y="${y(0.7)+15}" text-anchor="end" fill="#d93a2b" style="stroke:none">démence</text>`;
+ if(st.t0<100)s+=`<line x1="${x(st.t0)}" x2="${x(st.t0)}" y1="${m.t}" y2="${H-m.b}" stroke="#4a2a8f" stroke-width="2" stroke-dasharray="3 3"/><text x="${x(st.t0)+5}" y="${m.t+12}" fill="#4a2a8f" style="stroke:none;font-weight:600">début</text>`;
+ s+=line(base.tr,4,'#9a93a8',2,true);
+ s+=line(cur.tr,1,'#4a2a8f',2)+line(cur.tr,2,'#d93a2b',2)+line(cur.tr,3,'#e08a1e',2)+line(cur.tr,4,ink,3.5);
+ s+=`<text x="${m.l-6}" y="${y(1)+4}" text-anchor="end" fill="currentColor" style="stroke:none;opacity:.7">1</text><text x="${m.l-6}" y="${y(0)+4}" text-anchor="end" fill="currentColor" style="stroke:none;opacity:.7">0</text><text x="${m.l}" y="${H-8}" fill="currentColor" style="stroke:none;opacity:.7">âge</text>`;
+ C.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(C);
+
+for(const d of D)$(d.k).addEventListener('input',e=>{st[d.k]=+e.target.value;upd()});
+$('t0').addEventListener('input',e=>{st.t0=+e.target.value;upd()});
+$('g').addEventListener('change',e=>{st.g=+e.target.value;upd()});
+$('reset').addEventListener('click',()=>{for(const d of D)st[d.k]=0;st.t0=72;upd()});
+
+/* brute force */
+const L=[0,0.5,1],codes=[];
+for(const a of L)for(const b of L)for(const c of L)for(const d of L)for(const e of L)codes.push([a,b,c,d,e]);
+const nm=v=>v===1?'plein':v===0.5?'½':'';
+const lab=c=>c.map((v,i)=>v?D[i].l+' '+nm(v):'').filter(Boolean).join(' + ')||'aucune molette';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let busy=false;
+$('force').addEventListener('click',()=>{
+ if(busy)return;busy=true;$('force').textContent='Forçage…';
+ const ages=[];for(let a=45;a<=85;a+=5)ages.push(a);
+ const res=[];let ai=0;
+ const tb=document.querySelector('#bf tbody');tb.innerHTML='';
+ function chunk(){
+  const t0=ages[ai];let n=0,best=null,nd=0,bestd=null;
+  for(const c of codes){
+   const p={g:st.g,t0,uA:c[0],uT:c[1],uI:c[2],uV:c[3],uR:c[4]};const r=sim(p,false);const cost=c.reduce((x,y)=>x+y,0)+c.filter(Boolean).length*0.01;
+   if(r.mci===null){n++;if(!best||cost<best.cost)best={cost,c}}
+   if(r.dem===null&&(!bestd||cost<bestd.cost))bestd={cost,c};
+  }
+  if(!reduce&&best)best.c.forEach((v,i)=>$('kn'+i).setAttribute('transform',`rotate(${v*300})`));
+  res.push({t0,n,best,bestd});
+  const row=res[res.length-1],ok=row.best?row.best:row.bestd;
+  const tr=document.createElement('tr');if(ok)tr.className='pick';
+  tr.innerHTML=`<td>${t0} ans</td><td class="n">${n} / 243</td><td>${esc(row.best?lab(row.best.c):row.bestd?lab(row.bestd.c)+' (démence évitée seulement)':'aucun')}</td><td style="color:${row.best?'#1a8f61':row.bestd?'#b8650c':'#d93a2b'};font-weight:600">${row.best?'ouvert':row.bestd?'entrouvert':'fermé'}</td>`;
+  if(ok)tr.addEventListener('click',()=>{D.forEach((d,i)=>st[d.k]=ok.c[i]);st.t0=t0;upd();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+  tb.appendChild(tr);
+  ai++;
+  if(ai<ages.length)setTimeout(chunk,reduce?0:120);
+  else{busy=false;$('force').textContent='Forcer le code';upd();document.getElementById('force').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+ }
+ chunk();
+});
+
+/* content */
+const stages=[
+ ['Silencieuse','−25 à −10 ans','Aucun symptôme. L\'amyloïde s\'accumule dans le néocortex. Seuls TEP, LCR ou prise de sang la voient.','#efe9fb'],
+ ['Préclinique tardive','−10 à 0 an','La tau quitte le cortex entorhinal (Braak I–II). Plainte subjective possible, tests encore normaux.','#e2d7f7'],
+ ['Troubles cognitifs légers','2 à 5 ans','Oubli des faits récents, questions répétées, manque du mot. Autonomie conservée. Fenêtre actuelle des anti-amyloïdes.','#ccb9f0'],
+ ['Démence légère à modérée','2 à 6 ans','Désorientation dans le temps puis l\'espace, difficultés pour l\'argent, les médicaments, la conduite. Apraxie, agnosie, anosognosie.','#a588e0'],
+ ['Démence sévère','1 à 4 ans','Langage réduit, non-reconnaissance des proches, troubles de la marche et de la déglutition, dépendance totale. Décès souvent par infection.','#7c5bc4']
+];
+$('stages').innerHTML=stages.map((s,i)=>`<div style="background:${s[3]};color:${i>2?'#fff':'#17121f'}"><h3>${s[0]}</h3><div style="font-weight:600;margin-bottom:6px">${s[1]}</div>${s[2]}</div>`).join('');
+const sym=[
+ ['Mémoire épisodique','Oublie les événements récents, pas les anciens (loi de Ribot) ; l\'indice n\'aide pas'],
+ ['Langage','Manque du mot, mots remplacés par « truc », discours appauvri'],
+ ['Orientation','Se perd dans le temps (date, saison) puis dans des lieux familiers'],
+ ['Fonctions exécutives','Planifier un repas, gérer un budget, suivre une recette deviennent difficiles'],
+ ['Praxies et gnosies','Gestes (s\'habiller), reconnaissance des objets puis des visages'],
+ ['Conscience du trouble','Anosognosie : la personne minimise ou nie ses difficultés'],
+ ['Comportement','Apathie (le plus fréquent), dépression, anxiété, irritabilité, déambulation, idées délirantes'],
+ ['Sommeil','Sommeil fragmenté, agitation en fin de journée (« sundowning »)']
+];
+$('sym').innerHTML=sym.map(s=>`<tr><td><strong>${s[0]}</strong></td><td>${s[1]}</td></tr>`).join('');
+const cas=[
+ ['Amyloïde','Le peptide Aβ42, découpé de la protéine APP, est mal éliminé et s\'agrège en oligomères toxiques puis en plaques.'],
+ ['Tau','La protéine tau, qui stabilise le squelette des neurones, se phosphoryle, forme des enchevêtrements et se propage de région en région (Braak I à VI).'],
+ ['Microglie','Les cellules immunitaires du cerveau tentent de nettoyer, puis entretiennent une inflammation chronique et détruisent des synapses.'],
+ ['Vaisseaux et clairance','Barrière hémato-encéphalique abîmée, système glymphatique moins efficace (surtout pendant un sommeil de mauvaise qualité).'],
+ ['Synapses puis neurones','La perte de synapses est le meilleur corrélat des symptômes ; l\'hippocampe s\'atrophie, puis tout le cortex associatif.'],
+ ['Chimie','Effondrement de l\'acétylcholine : c\'est la cible des seuls médicaments symptomatiques (donépézil, rivastigmine, galantamine, mémantine), déremboursés en France depuis 2018.']
+];
+$('cascade').innerHTML=cas.map(c=>`<li><div><h3 style="margin-bottom:2px">${c[0]}</h3><p style="font-size:15px;margin:0">${c[1]}</p></div></li>`).join('');
+document.querySelectorAll('#cascade li').forEach(li=>li.style.setProperty('--x',1));
+const tried=[
+ ['Amyloïde','Aducanumab (retiré en 2024), solanezumab (échec, y compris en prévention : A4, 2023), gantenerumab (échec, 2022), lecanemab (2023), donanemab (2024)','Les anticorps récents vident les plaques et ralentissent le déclin de 27 à 35 % sur 18 mois. Prix : œdèmes et micro-saignements (ARIA), plus fréquents chez les porteurs d\'APOE4. Ralentit, ne guérit pas.'],
+ ['Amyloïde, en amont','Inhibiteurs de la bêta- et gamma-sécrétase (verubecestat, semagacestat…)','Échecs, parfois aggravation cognitive : l\'enzyme coupe aussi d\'autres protéines utiles.'],
+ ['Tau','Anticorps contre la tau extracellulaire (semorinemab, gosuranemab, tilavonemab)','Pas d\'effet clinique net. L\'ASO BIIB080, qui réduit la production de tau, baisse la tau du LCR en phase 1b ; phase 2 en cours.'],
+ ['Inflammation','Anti-inflammatoires classiques, anticorps anti-TREM2 de première génération','Échecs ou résultats non concluants. La microglie protège au début et nuit ensuite : le moment compte.'],
+ ['Métabolisme','Sémaglutide (EVOKE et EVOKE+, plus de 3 800 patients)','Échec annoncé en novembre 2025 : pas de ralentissement malgré des données d\'observation encourageantes.'],
+ ['Risques','Essai FINGER (hygiène de vie combinée), contrôle tensionnel intensif (SPRINT MIND)','Bénéfices modestes mais réels sur la cognition et le risque de troubles légers. La seule molette sans effet secondaire.'],
+ ['Symptômes','Anticholinestérasiques et mémantine','Effet léger et temporaire sur les symptômes, aucun effet sur la maladie.']
+];
+$('tried').innerHTML=tried.map(t=>`<tr><td><strong>${t[0]}</strong></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('');
+const hyp=[
+ ['H1 · L\'heure du code','Preuves fortes','g',80,'L\'amyloïde est l\'allumette, la tau est l\'incendie. Traiter l\'amyloïde avant que la tau ne s\'entretienne seule pourrait suffire.','Pour : bénéfice plus grand chez les patients à tau faible ; donanemab arrêté à plaques vidées garde son effet. Réfutée si les essais de prévention (AHEAD 3-45, TRAILBLAZER-ALZ 3) ne montrent aucune différence.'],
+ ['H2 · Couper la tau à la source','Preuves moyennes','o',55,'La tau toxique se transmet à l\'intérieur des cellules et par les synapses ; les anticorps qui la cherchent à l\'extérieur arrivent trop tard. Il faut réduire sa production (ASO, ARN interférent).','Réfutée si BIIB080 baisse la tau au TEP sans aucun effet sur le déclin.'],
+ ['H3 · La microglie est l\'interrupteur','Preuves moyennes','o',50,'Les variants TREM2 et Christchurch montrent que la réponse immunitaire décide si l\'amyloïde allume la tau. Reprogrammer la microglie couperait le lien A → T.','Réfutée si un agoniste TREM2 efficace sur la cible ne change rien à la propagation de la tau.'],
+ ['H4 · La plomberie : clairance et sommeil','Preuves moyennes','o',45,'La forme tardive est d\'abord un défaut d\'élimination. Sommeil profond, vaisseaux, barrière et système glymphatique sont la molette lente. Les navettes à transferrine (trontinemab) contournent la barrière pour les médicaments.','Réfutée si l\'amélioration du sommeil profond ne change pas l\'amyloïde du LCR dans des essais randomisés de longue durée.'],
+ ['H5 · Un déclencheur infectieux','Preuves émergentes','o',35,'Les herpès (HSV-1, zona) réactivés pourraient amorcer l\'amyloïde, qui agirait comme un antimicrobien. Au pays de Galles, la vaccination contre le zona est associée à environ 20 % de démences en moins sur 7 ans (expérience naturelle).','Réfutée si des essais randomisés de vaccination ou d\'antiviraux (essai VALAD : valaciclovir, négatif en 2025) ne montrent rien.'],
+ ['H6 · La carence en lithium','Preuves précoces','r',20,'L\'amyloïde séquestre le lithium du cerveau ; sa carence activerait GSK3β, qui phosphoryle la tau. De très faibles doses d\'orotate de lithium inversent la maladie chez la souris (Nature, 2025).','Réfutée si un essai humain à faible dose ne modifie ni la tau ni la cognition. Ne pas s\'automédiquer : le lithium est toxique à dose thérapeutique.'],
+ ['H7 · Neutraliser APOE4','Preuves précoces','r',25,'APOE4 dégrade la clairance, les lipides de la microglie et la barrière. Le transformer en ε2 ou Christchurch par thérapie génique, ou réduire son expression, retirerait la serrure la plus courante.','Réfutée si la baisse d\'APOE4 chez des porteurs ne ralentit pas l\'accumulation d\'amyloïde et de tau.']
+];
+$('hyp').innerHTML=hyp.map(h=>`<div class="card"><div class="meta"><span class="tag ${h[2]}">${h[1]}</span></div><h3>${h[0]}</h3><p>${h[4]}</p><p class="small">${h[5]}</p><div class="small" style="margin-top:8px">Plausibilité estimée : ${h[3]} %</div><div class="bar"><i style="width:${h[3]}%"></i></div></div>`).join('');
+
+upd();
+}
+</script>
+</body>
+</html>
